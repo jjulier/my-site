@@ -55,7 +55,7 @@ function generateIdeasPage(ideas) {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ideas that mean something</title>
+  <title>Ideas</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="${FONTS}">
@@ -140,7 +140,6 @@ function generateIdeasPage(ideas) {
     .wall-head nav a:hover { background: #FBE4EC; }
     h1 { font-size: 34px; font-weight: 400; margin: 48px 24px 8px; }
     h1 em { font-style: italic; }
-    .intro { margin: 0 24px 16px; color: #5f5d58; max-width: 560px; }
     h2 { font-size: 24px; font-weight: 400; font-style: italic; margin: 40px 24px 16px; }
     .wall {
       display: grid;
@@ -208,7 +207,7 @@ function generateIdeasPage(ideas) {
 
     @media (max-width: 640px) {
       .wall-head, .wall { padding-left: 16px; padding-right: 16px; }
-      h1, h2, .intro, footer { margin-left: 16px; margin-right: 16px; }
+      h1, h2, footer { margin-left: 16px; margin-right: 16px; }
       .wall { grid-template-columns: repeat(2, 1fr); gap: 10px; }
       .single .poster-inner { --u: min(1cqi, 0.62cqb); --t: 1.3; padding: 8cqi 8cqi 56cqi; }
       .single .quote { max-width: none; }
@@ -236,13 +235,11 @@ function generateIdeasPage(ideas) {
     <div class="wall-head">
       <nav>
         <a href="/">Home</a>
-        <a href="/links">Links</a>
         <a href="/posters">Bookmarks</a>
         <a href="/ideas">Ideas</a>
       </nav>
     </div>
-    <h1>ideas that <em>mean</em> something</h1>
-    <p class="intro">Wikipedia pages I keep coming back to, and what they make me think about.</p>
+    <h1>Ideas</h1>
     <main id="wall"></main>
     <footer>Quotes from <a href="https://en.wikipedia.org/">Wikipedia</a>, shared under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Drawings by me, sort of.</footer>
   </div>
@@ -324,7 +321,7 @@ function generateIdeasPage(ideas) {
           '<a href="#">View all</a>' +
         '</div></div>';
       document.body.classList.add('is-single');
-      document.title = p.title + ' – ideas that mean something';
+      document.title = p.title + ' – Ideas';
     }
 
     function go(step) { location.hash = '#' + (((current + step + ideas.length) % ideas.length) + 1); }
@@ -337,7 +334,7 @@ function generateIdeasPage(ideas) {
         const was = current;
         current = -1;
         document.body.classList.remove('is-single');
-        document.title = 'ideas that mean something';
+        document.title = 'Ideas';
         if (was >= 0) document.querySelectorAll('.wall .poster')[was]?.focus();
       }
     }

@@ -8,7 +8,7 @@ cp "$NOTES/Link quotes.md" data/links.md
 cp "$NOTES/Wikipedia ideas.md" data/ideas.md
 node build.js
 
-git add data/links.md data/ideas.md links/index.html posters/index.html ideas/
+git add data/links.md data/ideas.md posters/index.html ideas/
 if git diff --cached --quiet; then
   echo "Nothing new to publish"
   exit 0

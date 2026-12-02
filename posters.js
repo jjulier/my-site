@@ -224,7 +224,6 @@ function generatePostersPage(links) {
     <div class="wall-head">
       <nav>
         <a href="/">Home</a>
-        <a href="/links">Links</a>
         <a href="/posters">Bookmarks</a>
         <a href="/ideas">Ideas</a>
       </nav>
