@@ -1,34 +1,44 @@
-# Link quotes
-
 
 Each link is a section: a `## [Title](url)` heading, then `Author, date`, then the quote as a `>` block. Highlight the part to show on the poster with ==double equals==. Newest at the top.
 
+
+## [The rest is chat: how we became obsessed with watching people talk](https://www.theguardian.com/news/2026/dec/01/the-rest-is-chat-how-we-became-obsessed-with-watching-people-talk)
+William Davies, 2026-12-01
+
+> Kornbluh argues that ==we live in a time in which we are impatient with mediation in all its forms==, whether that be the trusted voice of a third-person narrator in a novel, the editor and reporter of a news story, or the producer and director of a movie, all of whom have come to feel like an obstruction to reality itself.
+
+Interested in how this trend might show up inside organisations. I try to get out of the way when sharing research because the raw video always has the biggest impact. But the idea that this means you've escaped mediation is wrong.
 ## [Leaving Elicit](https://maggieappleton.com/leaving-elicit)
 2024-07-07
 
 > In short, ==I went on the classic journey from “design is what the user sees” to “design is a reliable process for identifying and solving problems==, then clearly communicating that process to others.”
 
+I guess the follow up question is, with this definition of design (which I agree with) who actually does most of the designing in your team? 
 
 ## [Some thoughts about Anthropic’s new cryptanalysis results – A Few Thoughts on Cryptographic Engineering](https://blog.cryptographyengineering.com/2026/07/29/some-notes-about-anthropics-new-results/)
 2026-07-29
 
 > ==Working with these tools is like swimming in a pond where the ground drops off sharply.== One minute you’re wading comfortably and there’s support under your feet. Then suddenly you cross a specific line, and you’re back to swimming on your own. This analogy is my best way to explain what it feels like when the model goes from helpful to clueless. Right now it’s easy for a human being to find that line if you’re doing advanced research, so you know where the intelligence drops off. But the line is moving. You can feel it slowly drifting outwards under your feet.
 
+Always interested in the perspective of people using AI to do research.
 ## [The Premium Mediocre Life of Maya Millennial — Ribbonfarm](https://ribbonfarm.com/2017/08/17/the-premium-mediocre-life-of-maya-millennial/)
 Venkat, 2017-08-17
 
 ==Anything branded as "signature" is premium mediocre of course.==
 
+Alan's Partridge's Lexus was premium mediocre
 ## [How GPs are paid: the 2026 update — Dr Neil Paul](https://www.drneilpaul.blog/how-gps-are-paid-2026/)
 Dr Neil Paul, 2026-07-30
 
-> The core of it still stands. ==A GP practice is a small business. Most partners aren’t salaried — we own the business, and what we take home is whatever is left at the end.== Profit = income minus expenses.
+> The core of it still stands. ==A GP practice is a small business==. Most partners aren’t salaried — we own the business, and what we take home is whatever is left at the end. Profit = income minus expenses.
 
+Critical info for understanding the NHS
 ## [(1) Re-shaping (public sector) user centred design for an AI assisted world](https://leisareichelt.substack.com/p/re-shaping-public-sector-user-centred?triedRedirect=true)
 Leisa Reichelt, 2026-05-19
 
 > ==rather than requiring a full discovery in advance as a rule, perhaps we let teams decide if and when discovery is required==. Or whether, instead, the most productive thing is to gain consensus on what we think we know about the user and get cracking exploring ways that might best meet their needs
 
+The effort put into discoveries is proportional to the effort of getting the organisation to try something. If it's easy and cheap to get the organisation to try something, your discoveries change shape.
 ## [When Implementation is Free. What happens when AI drives the… | by Joe McLean | Medium](https://medium.com/@islandlife/when-implementation-is-free-14ced3554f9c)
 Joe McLean, 2025-03-07
 
@@ -36,21 +46,21 @@ Joe McLean, 2025-03-07
 >
 > But what happens when AI can transform product specifications into working code in minutes? The classic “effort vs. impact” quadrant analysis is a vertical line. Everything is “low effort, variable impact.”
 
-Turning development upside down
+Turning development upside down.
 
 ## [I Was an Enthusiastic Early Adopter of AI Scribes. Here’s Why I Stopped](https://benngooch.substack.com/p/i-was-an-enthusiastic-early-adopter?r=318dr5&utm_medium=ios&triedRedirect=true)
 Dr Benn Gooch, 2026-03-02
 
 > There is a body of research on what cognitive scientists call “extended mind theory” — the idea that human cognition is not confined to the brain but extends into the tools and artefacts we use. Writing is perhaps the oldest and most profound of these cognitive tools. ==When we write clinical notes in our own voice, we are not transcribing our thoughts after the fact: we are completing them.==
 
-Such an excellent piece about the way technology shapes things
+Such an excellent piece about the way technology shapes things.
 
 ## [The Hacker News tarpit](https://www.joanwestenberg.com/the-hacker-news-tarpit/)
 JA Westenberg, 2026-04-06
 
 > ==You can't build Place People Go as a feature.== It's a thing that happened over time, through a specific and unrepeatable sequence of events, most of which were not planned and some of which were just luck.
 
-Add comment later
+Unexpected place to find the perfect rebuttal for when someone says you should build a portal or create a standard.
 
 ## [Personal Software](https://leerob.com/personal-software)
 Lee Robinson, 2025-01
@@ -66,8 +76,7 @@ Lee Robinson, 2025-01
 >
 > The more that build software, the more who will appreciate using great software. Cooking at home makes you appreciate going out to eat.
 
-Super helpful analogy
-
+Fun to take this analogy further and imagine all the software companies as different kinds of restaurants.
 ## [The age of vertical models is here](https://www.linkedin.com/pulse/age-vertical-models-here-eoghan-mccabe-nsy6c/)
 Eoghan McCabe, 2026-03-01
 

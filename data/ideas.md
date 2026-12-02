@@ -12,7 +12,7 @@ An analogy for how, in an ideal world, design patterns emerge.
 ## [Hobson's choice](https://en.wikipedia.org/wiki/Hobson%27s_choice)
 Design
 
-> A Hobson's choice is ==a free choice in which only one thing is actually offered==. The term is often used to describe an illusion that choices are available.
+> A Hobson's choice is a free choice in which only one thing is actually offered. The term is often used to describe ==an illusion that choices are available==.
 
 See also [choice architecture](https://en.wikipedia.org/wiki/Choice_architecture) and also the [overton window](https://en.wikipedia.org/wiki/Overton_window). Always good to think about what choices are off the table and why.
 
@@ -68,15 +68,15 @@ In setting out to achieve one outcome, you end up achieving the exact opposite. 
 ## [Replication crisis](https://en.wikipedia.org/wiki/Replication_crisis)
 In life
 
-> The replication crisis, also known as the reproducibility crisis or replicability crisis, is a widespread phenomenon in which ==published scientific results cannot be reproduced==.
+> The replication crisis, also known as the reproducibility crisis or replicability crisis, is ==a widespread phenomenon in which published scientific results cannot be reproduced==. Because the reproducibility of empirical results is the cornerstone of the scientific method such failures undermine the credibility of theories and challenge substantial parts of scientific knowledge.
 
-Basically, science isn't always as sciencey as it claims to be.
+Science isn't always as sciencey as it claims to be.
 
 ## [Dramaturgy](https://en.wikipedia.org/wiki/Dramaturgy_(sociology))
 In life
 
-> The fundamental difference between Burke's and Goffman's view, however, is that ==Burke believed that life was in fact theatre, whereas Goffman viewed theatre as a metaphor.==
-
+> Dramaturgical theory suggests that ==a person's identity is not a stable and independent psychological entity, but rather, it is constantly remade== as the person interacts with others.
+> 
 One way of thinking about how technology helps change things. Technology is part of the context people operate in. People play different roles in different contexts. Ergo by giving people a different context you can enable them to play a different role.
 
 ## [Banal nationalism](https://en.wikipedia.org/wiki/Banal_nationalism)
