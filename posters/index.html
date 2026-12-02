@@ -152,6 +152,9 @@
       .controls { flex: 1 1 100%; gap: 16px; }
       .controls .count { display: none; }
       .controls a { margin-left: auto; }
+      /* Bodoni Moda has an optical size axis, and some phone browsers draw it at its display
+         size, where the hairlines all but vanish. Pin it to a text size so it stays readable. */
+      .quote { font-variation-settings: 'opsz' 24; }
     }
     @media (prefers-reduced-motion: reduce) {
       .single .poster { animation: none; }
