@@ -1,22 +1,24 @@
 // Generates posters/index.html: each link quote as a poster, with a wall view.
 
 // Each poster gets one classic typeface and a background and ink colour that suit it.
+// Display typefaces have hairlines that phone screens draw almost invisibly, so on small screens
+// each poster uses a sturdier weight (phoneWeight), or the text cut of the same design (phoneFont).
 const STYLES = [
-  { font: "'Bodoni Moda', serif",          bg: '#6B1E1E', ink: '#F3E9D7', italic: false },
-  { font: "'EB Garamond', serif",          bg: '#F2EBDD', ink: '#1C1A17', italic: true  },
+  { font: "'Bodoni Moda', serif",          bg: '#6B1E1E', ink: '#F3E9D7', italic: false, phoneWeight: 500 },
+  { font: "'EB Garamond', serif",          bg: '#F2EBDD', ink: '#1C1A17', italic: true,  phoneWeight: 500 },
   { font: "'Libre Caslon Text', serif",    bg: '#1F3A2E', ink: '#ECE4CF', italic: false },
-  { font: "'Playfair Display', serif",     bg: '#D9A441', ink: '#2A1E0E', italic: false },
-  { font: "'Cormorant Garamond', serif",   bg: '#18233A', ink: '#F1E6D2', italic: true  },
-  { font: "'Bodoni Moda', serif",          bg: '#EED6CF', ink: '#5A1F2B', italic: true  },
-  { font: "'Playfair Display', serif",     bg: '#1E3FAE', ink: '#F5F0E6', italic: true  },
-  { font: "'DM Serif Display', serif",     bg: '#151413', ink: '#EDE6D6', italic: false },
+  { font: "'Playfair Display', serif",     bg: '#D9A441', ink: '#2A1E0E', italic: false, phoneWeight: 500 },
+  { font: "'Cormorant Garamond', serif",   bg: '#18233A', ink: '#F1E6D2', italic: true,  phoneWeight: 600 },
+  { font: "'Bodoni Moda', serif",          bg: '#EED6CF', ink: '#5A1F2B', italic: true,  phoneWeight: 500 },
+  { font: "'Playfair Display', serif",     bg: '#1E3FAE', ink: '#F5F0E6', italic: true,  phoneWeight: 500 },
+  { font: "'DM Serif Display', serif",     bg: '#151413', ink: '#EDE6D6', italic: false, phoneFont: "'DM Serif Text', serif" },
   { font: "'Libre Caslon Text', serif",    bg: '#B9C3A5', ink: '#1F2A1C', italic: true  },
-  { font: "'EB Garamond', serif",          bg: '#C8432B', ink: '#FBF3E6', italic: false },
-  { font: "'DM Serif Display', serif",     bg: '#E4DCCB', ink: '#23314F', italic: true  },
-  { font: "'Cormorant Garamond', serif",   bg: '#3B2A22', ink: '#E9D9BF', italic: false },
+  { font: "'EB Garamond', serif",          bg: '#A8361F', ink: '#FBF3E6', italic: false, phoneWeight: 500 },
+  { font: "'DM Serif Display', serif",     bg: '#E4DCCB', ink: '#23314F', italic: true,  phoneFont: "'DM Serif Text', serif" },
+  { font: "'Cormorant Garamond', serif",   bg: '#3B2A22', ink: '#E9D9BF', italic: false, phoneWeight: 600 },
 ];
 
-const FONTS = 'https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=DM+Serif+Display:ital@0;1&family=EB+Garamond:ital@0;1&family=Libre+Caslon+Text:ital@0;1&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap';
+const FONTS = 'https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..500;1,6..96,400..500&family=Cormorant+Garamond:ital,wght@0,500..600;1,500..600&family=DM+Serif+Display:ital@0;1&family=DM+Serif+Text:ital@0;1&family=EB+Garamond:ital,wght@0,400..500;1,400..500&family=Libre+Caslon+Text:ital@0;1&family=Playfair+Display:ital,wght@0,400..700;1,400..700&display=swap';
 
 // Quotes that are really code or prompts (markdown headings, lists) need a highlighted excerpt.
 function looksLikeCode(text) {
@@ -100,7 +102,7 @@ function generatePostersPage(links) {
     .quote p { margin: 0; text-wrap: pretty; }
     .quote p + p { margin-top: 0.6em; }
     .quote.short p { text-wrap: balance; }
-    .quote.full { color: color-mix(in srgb, var(--ink) 42%, var(--bg)); }
+    .quote.full { color: color-mix(in srgb, var(--ink) 80%, var(--bg)); }
     .quote.full mark { background: none; color: var(--ink); }
     /* My note is commentary on the piece, not part of the poster, so it sits in the frame:
        top left, in the same font as the title and controls. */
@@ -176,7 +178,7 @@ function generatePostersPage(links) {
     }
     .meta { flex: 1 1 22em; }
     .meta a:hover { text-decoration: underline; text-underline-offset: 3px; }
-    .meta .author { opacity: .7; }
+    .meta .author { opacity: .85; }
     .controls {
       display: flex;
       gap: 20px;
@@ -191,7 +193,7 @@ function generatePostersPage(links) {
       cursor: pointer;
     }
     .controls a:hover, .controls button:hover, .controls [aria-pressed="true"] { text-decoration: underline; text-underline-offset: 3px; }
-    .controls .count { opacity: .7; font-variant-numeric: tabular-nums; }
+    .controls .count { opacity: .85; font-variant-numeric: tabular-nums; }
     .single.fresh .poster { animation: fade .5s ease; }
     @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
 
@@ -208,6 +210,7 @@ function generatePostersPage(links) {
       /* Bodoni Moda has an optical size axis, and some phone browsers draw it at its display
          size, where the hairlines all but vanish. Pin it to a text size so it stays readable. */
       .quote { font-variation-settings: 'opsz' 24; }
+      .poster-inner { font-family: var(--phone-font); font-weight: var(--phone-weight); }
     }
     @media (prefers-reduced-motion: reduce) {
       .single .poster { animation: none; }
@@ -264,6 +267,7 @@ function generatePostersPage(links) {
       const text = full ? p.quote : p.excerpt;
       const paras = full ? fullHTML(p) : p.excerpt.split(/\\n+/).map(t => '<p>' + esc(t.trim()) + '</p>').join('');
       const vars = '--bg:' + s.bg + ';--ink:' + s.ink + ';--font:' + s.font +
+        ';--phone-font:' + (s.phoneFont || s.font) + ';--phone-weight:' + (s.phoneWeight || 400) +
         ';--style:' + (s.italic ? 'italic' : 'normal') + ';--size:' + sizeFor(text);
       const attrs = tag === 'a' ? ' href="#' + (i + 1) + '" aria-label="Poster ' + (i + 1) + ': ' + esc(p.title) + '"' : '';
       return '<' + tag + ' class="poster" style="' + vars + '"' + attrs + '>' +

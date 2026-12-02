@@ -117,7 +117,7 @@ function generateIdeasPage(ideas) {
     .quote p { margin: 0; text-wrap: balance; }
     .quote.m-full { text-align: left; }
     .quote.m-full p { text-wrap: pretty; }
-    .quote.m-full { color: #9a9893; }
+    .quote.m-full { color: #74726d; }
     .quote.m-full mark { background: none; color: #141414; }
     /* The note hangs under the quote like an annotation, so the quote doesn't move. */
     .quote { position: relative; }
