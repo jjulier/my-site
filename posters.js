@@ -56,7 +56,7 @@ function generatePostersPage(links) {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>link quote posters</title>
+  <title>Bookmarks</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="${FONTS}">
@@ -222,11 +222,11 @@ function generatePostersPage(links) {
       <nav>
         <a href="/">Home</a>
         <a href="/links">Links</a>
-        <a href="/posters">Posters</a>
+        <a href="/posters">Bookmarks</a>
         <a href="/ideas">Ideas</a>
       </nav>
     </div>
-    <h1>link <em>quote</em> posters</h1>
+    <h1>Bookmarks</h1>
     <main class="wall" id="wall"></main>
   </div>
 
@@ -305,7 +305,7 @@ function generatePostersPage(links) {
         '</div></div>';
       document.body.classList.add('is-single');
       makeRoomForNote();
-      document.title = posters[current].title + ' – link quote posters';
+      document.title = posters[current].title + ' – Bookmarks';
       document.querySelector('meta[name=theme-color]')?.setAttribute('content', s.bg);
     }
 
@@ -332,7 +332,7 @@ function generatePostersPage(links) {
         const was = current;
         current = -1;
         document.body.classList.remove('is-single');
-        document.title = 'link quote posters';
+        document.title = 'Bookmarks';
         if (was >= 0) document.querySelectorAll('.wall .poster')[was]?.focus({ preventScroll: false });
       }
     }
