@@ -20,6 +20,26 @@ const STYLES = [
 
 const FONTS = 'https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..500;1,6..96,400..500&family=Cormorant+Garamond:ital,wght@0,500..600;1,500..600&family=DM+Serif+Display:ital@0;1&family=DM+Serif+Text:ital@0;1&family=EB+Garamond:ital,wght@0,400..500;1,400..500&family=Libre+Caslon+Text:ital@0;1&family=Playfair+Display:ital,wght@0,400..700;1,400..700&display=swap';
 
+// Bad taste: the same posters, as a 1999 homepage would have made them. Fonts fall back from the
+// system originals (Comic Sans, Papyrus, Impact) to Google lookalikes so it works on phones too.
+// bg can be any CSS background; shadow is a text-shadow; scale adjusts the type size for wide fonts.
+const BAD_STYLES = [
+  { font: "'Comic Sans MS', 'Comic Neue', cursive", bg: '#FF00FF', ink: '#FFFF00', shadow: '3px 3px 0 #00C000', weight: 700 },
+  { font: "Papyrus, 'Uncial Antiqua', fantasy", bg: 'linear-gradient(135deg, #FF8C00, #FF0080)', ink: '#00FFFF', shadow: '2px 2px 0 #000080', scale: 0.85 },
+  { font: "Impact, 'Anton', sans-serif", bg: '#00FF00', ink: '#FF0000', shadow: '3px 3px 0 #000', upper: true },
+  { font: "'Lobster', cursive", bg: 'repeating-linear-gradient(45deg, #FFB6C1 0 22px, #FFFFFF 22px 44px)', ink: '#8B008B', shadow: '2px 2px 0 #FFFF00' },
+  { font: "'Creepster', cursive", bg: '#000000', ink: '#39FF14', shadow: '0 0 12px #39FF14', scale: 1.05 },
+  { font: "'Pacifico', cursive", bg: 'linear-gradient(#00FFFF, #FF00FF)', ink: '#FFFFFF', shadow: '2px 2px 0 #0000FF, 4px 4px 0 #FF0000', scale: 0.85 },
+  { font: "'Press Start 2P', monospace", bg: '#0000AA', ink: '#FFFF55', shadow: '3px 3px 0 #FF55FF', scale: 0.6 },
+  { font: "'Bangers', cursive", bg: 'radial-gradient(circle, #FFFF00, #FF4500)', ink: '#000000', shadow: '3px 3px 0 #FFFFFF', upper: true, scale: 1.05 },
+  { font: "'Brush Script MT', 'Dancing Script', cursive", bg: '#FFD1DC', ink: '#FF0000', shadow: '1px 1px 0 #00FF00', weight: 700, scale: 1.1 },
+  { font: "'Courier New', Courier, monospace", bg: '#C0C0C0', ink: '#000080', shadow: 'none', weight: 700, scale: 0.8 },
+  { font: "'Rye', serif", bg: 'repeating-linear-gradient(90deg, #8B4513 0 30px, #A0522D 30px 60px)', ink: '#FFD700', shadow: '2px 2px 0 #000', scale: 0.85 },
+  { font: "'Shrikhand', cursive", bg: '#7FFF00', ink: '#FF1493', shadow: '3px 3px 0 #0000FF' },
+];
+
+const BAD_FONTS = 'https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&family=Uncial+Antiqua&family=Anton&family=Lobster&family=Creepster&family=Pacifico&family=Press+Start+2P&family=Bangers&family=Dancing+Script:wght@700&family=Rye&family=Shrikhand&display=swap';
+
 // Quotes that are really code or prompts (markdown headings, lists) need a highlighted excerpt.
 function looksLikeCode(text) {
   return /^\s*(#{1,6}\s|[-*]\s|---)/m.test(text);
@@ -51,7 +71,7 @@ function generatePostersPage(links) {
     return { quote: link.quote, marked, excerpt, title: link.title || link.url, url: link.url, author: link.author || '', note: link.commentary || '' };
   }).filter(Boolean).map((p, i) => ({ ...p, style: i % STYLES.length }));
 
-  const data = JSON.stringify({ posters, styles: STYLES }).replace(/</g, '\\u003c');
+  const data = JSON.stringify({ posters, styles: STYLES, badStyles: BAD_STYLES, badFonts: BAD_FONTS }).replace(/</g, '\\u003c');
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -212,9 +232,68 @@ function generatePostersPage(links) {
       .quote { font-variation-settings: 'opsz' 24; }
       .poster-inner { font-family: var(--phone-font); font-weight: var(--phone-weight); }
     }
+    /* Good taste / Bad taste switch, styled like the nav */
+    .taste { display: flex; gap: 6px; white-space: nowrap; }
+    .taste button {
+      font: inherit;
+      color: #0000FF;
+      background: none;
+      border: 0;
+      padding: 0 2px;
+      cursor: pointer;
+    }
+    .taste button:hover { background: #FBE4EC; }
+    .taste button[aria-pressed="true"] { color: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: default; }
+    .taste button[aria-pressed="true"]:hover { background: none; }
+
+    /* Bad taste */
+    .poster-inner { text-shadow: var(--shadow, none); text-transform: var(--transform, none); }
+    .quote { font-weight: var(--weight, inherit); }
+    body.bad {
+      font-family: 'Comic Sans MS', 'Comic Neue', cursive;
+      background: #000080 radial-gradient(circle, #FFFFFF 1px, transparent 1.5px) 0 0 / 28px 28px;
+      color: #FFFF00;
+    }
+    body.bad .wall-head nav a, body.bad .taste button { color: #00FFFF; text-decoration: underline; }
+    body.bad .wall-head nav a:hover, body.bad .taste button:hover { background: #FF00FF; color: #FFFF00; }
+    body.bad .taste button[aria-pressed="true"] { color: #FFFF00; }
+    body.bad h1 {
+      font-size: 44px;
+      background: linear-gradient(90deg, #FF0000, #FF8C00, #FFFF00, #00FF00, #00FFFF, #FF00FF);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(3px 3px 0 #FFFFFF);
+    }
+    .marquee { display: none; }
+    body.bad .marquee {
+      display: block;
+      overflow: hidden;
+      white-space: nowrap;
+      margin: -16px 24px 24px;
+      padding: 4px 0;
+      background: #FFFF00;
+      color: #FF0000;
+      font-weight: 700;
+      border: 3px ridge #C0C0C0;
+    }
+    .marquee span { display: inline-block; padding-left: 100%; animation: scroll 18s linear infinite; }
+    @keyframes scroll { to { transform: translateX(-100%); } }
+    body.bad .wall .poster { border: 4px outset #C0C0C0; }
+    body.bad .wall .poster:nth-child(3n+1) { transform: rotate(-2deg); }
+    body.bad .wall .poster:nth-child(3n+2) { transform: rotate(1.5deg); }
+    body.bad .wall .poster:hover, body.bad .wall .poster:focus-visible { transform: rotate(0) scale(1.06); }
+    body.bad .bar, body.bad .single .note { font-family: 'Comic Sans MS', 'Comic Neue', cursive; font-weight: 700; }
+
+    @media (max-width: 640px) {
+      .wall-head { flex-wrap: wrap; }
+      body.bad .marquee { margin-left: 16px; margin-right: 16px; }
+      body.bad h1 { font-size: 34px; }
+    }
     @media (prefers-reduced-motion: reduce) {
       .single .poster { animation: none; }
       .wall .poster { transition: none; }
+      .marquee span { animation: none; padding-left: 0; }
     }
   </style>
 </head>
@@ -227,15 +306,46 @@ function generatePostersPage(links) {
         <a href="/posters">Bookmarks</a>
         <a href="/ideas">Ideas</a>
       </nav>
+      <div class="taste" role="group" aria-label="Taste">
+        <button type="button" data-taste="good" aria-pressed="true">Good taste</button>
+        <button type="button" data-taste="bad" aria-pressed="false">Bad taste</button>
+      </div>
     </div>
     <h1>Bookmarks</h1>
+    <div class="marquee" aria-hidden="true"><span>★ Welcome to my homepage!!! ★ Best viewed in Netscape Navigator at 800x600 ★ Sign my guestbook ★ This site is under construction ★</span></div>
     <main class="wall" id="wall"></main>
   </div>
 
   <div class="single" id="single" aria-live="polite"></div>
 
   <script>
-    const { posters, styles } = ${data};
+    const { posters, styles, badStyles, badFonts } = ${data};
+
+    // Good taste or bad taste, remembered between visits.
+    let bad = false;
+    try { bad = localStorage.getItem('taste') === 'bad'; } catch (e) {}
+    const styleOf = p => bad ? badStyles[p.style % badStyles.length] : styles[p.style];
+
+    function setTaste(isBad) {
+      bad = isBad;
+      try { localStorage.setItem('taste', bad ? 'bad' : 'good'); } catch (e) {}
+      if (bad && !document.getElementById('bad-fonts')) {
+        const link = document.createElement('link');
+        link.id = 'bad-fonts';
+        link.rel = 'stylesheet';
+        link.href = badFonts;
+        document.head.appendChild(link);
+      }
+      document.body.classList.toggle('bad', bad);
+      document.querySelectorAll('[data-taste]').forEach(b => b.setAttribute('aria-pressed', String((b.dataset.taste === 'bad') === bad)));
+      document.getElementById('wall').innerHTML = posters.map((p, i) => posterHTML(p, i, 'a')).join('');
+      if (current >= 0) show(current);
+    }
+
+    document.querySelector('.taste').addEventListener('click', e => {
+      const b = e.target.closest('[data-taste]');
+      if (b) setTaste(b.dataset.taste === 'bad');
+    });
 
     function sizeFor(text) {
       const n = text.length;
@@ -262,12 +372,14 @@ function generatePostersPage(links) {
     }
 
     function posterHTML(p, i, tag, full) {
-      const s = styles[p.style];
+      const s = styleOf(p);
       const text = full ? p.quote : p.excerpt;
       const paras = full ? fullHTML(p) : p.excerpt.split(/\\n+/).map(t => '<p>' + esc(t.trim()) + '</p>').join('');
-      const vars = '--bg:' + s.bg + ';--ink:' + s.ink + ';--font:' + s.font +
-        ';--phone-font:' + (s.phoneFont || s.font) + ';--phone-weight:' + (s.phoneWeight || 400) +
-        ';--style:' + (s.italic ? 'italic' : 'normal') + ';--size:' + sizeFor(text);
+      const vars = '--bg:' + s.bg + ';--ink:' + s.ink + ';--font:' + esc(s.font) +
+        ';--phone-font:' + esc(s.phoneFont || s.font) + ';--phone-weight:' + (s.phoneWeight || s.weight || 400) +
+        ';--style:' + (s.italic ? 'italic' : 'normal') + ';--size:' + (sizeFor(text) * (s.scale || 1)).toFixed(2) +
+        (s.shadow ? ';--shadow:' + s.shadow : '') + (s.weight ? ';--weight:' + s.weight : '') +
+        (s.upper ? ';--transform:uppercase' : '');
       const attrs = tag === 'a' ? ' href="#' + (i + 1) + '" aria-label="Poster ' + (i + 1) + ': ' + esc(p.title) + '"' : '';
       return '<' + tag + ' class="poster" style="' + vars + '"' + attrs + '>' +
         '<div class="poster-inner"><div class="quote' + (full ? ' full' : '') + (text.length < 160 ? ' short' : '') + '">' + paras + '</div></div>' +
@@ -290,14 +402,15 @@ function generatePostersPage(links) {
       single.classList.toggle('fresh', i !== current);
       current = (i + posters.length) % posters.length;
       const p = posters[current];
-      const s = styles[p.style];
+      const s = styleOf(p);
+      const frame = '--ink:' + s.ink;
       // Full quote and Note stay on as you move between posters, for those that have one.
       const showFull = full && p.excerpt !== p.quote;
       const showNote = note && !!p.note;
       const toggle = (m, on, label) => '<button type="button" data-mode="' + m + '" aria-pressed="' + on + '">' + label + '</button>';
       single.innerHTML = posterHTML(p, current, 'div', showFull) +
-        (showNote ? '<div class="note" style="--ink:' + s.ink + '">' + noteHTML(p.note) + '</div>' : '') +
-        '<div class="bar" style="--ink:' + s.ink + '">' + metaHTML(p) +
+        (showNote ? '<div class="note" style="' + frame + '">' + noteHTML(p.note) + '</div>' : '') +
+        '<div class="bar" style="' + frame + '">' + metaHTML(p) +
         '<div class="controls">' +
           (p.excerpt !== p.quote ? toggle('full', showFull, 'Full quote') : '') +
           (p.note ? toggle('note', showNote, 'Note') : '') +
@@ -371,6 +484,7 @@ function generatePostersPage(links) {
     });
 
     window.addEventListener('hashchange', route);
+    if (bad) setTaste(true);
     route();
   </script>
 </body>
