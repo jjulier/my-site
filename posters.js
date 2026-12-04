@@ -20,25 +20,77 @@ const STYLES = [
 
 const FONTS = 'https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..500;1,6..96,400..500&family=Cormorant+Garamond:ital,wght@0,500..600;1,500..600&family=DM+Serif+Display:ital@0;1&family=DM+Serif+Text:ital@0;1&family=EB+Garamond:ital,wght@0,400..500;1,400..500&family=Libre+Caslon+Text:ital@0;1&family=Playfair+Display:ital,wght@0,400..700;1,400..700&display=swap';
 
-// Bad taste: the same posters, as a 1999 homepage would have made them. Fonts fall back from the
-// system originals (Comic Sans, Papyrus, Impact) to Google lookalikes so it works on phones too.
-// bg can be any CSS background; shadow is a text-shadow; scale adjusts the type size for wide fonts.
+// Bad taste: every poster as a 1999 homepage would have made it, each with its own treatment.
+// gf is the Google Fonts family to load (system originals like Comic Sans and Impact come first in
+// the stack where people have them). bg can be any CSS background; shadow is a text-shadow; scale
+// adjusts the type size for wide or narrow fonts; css is extra styling for the quote itself, and
+// inner for the poster's inner box. After the last one, posters mix one style's type with another's
+// colours, so new bookmarks still get a combination nobody else has.
+const GRADIENT_TEXT = (g) => 'background:' + g + ';-webkit-background-clip:text;background-clip:text;color:transparent;';
 const BAD_STYLES = [
-  { font: "'Comic Sans MS', 'Comic Neue', cursive", bg: '#FF00FF', ink: '#FFFF00', shadow: '3px 3px 0 #00C000', weight: 700 },
-  { font: "Papyrus, 'Uncial Antiqua', fantasy", bg: 'linear-gradient(135deg, #FF8C00, #FF0080)', ink: '#00FFFF', shadow: '2px 2px 0 #000080', scale: 0.85 },
-  { font: "Impact, 'Anton', sans-serif", bg: '#00FF00', ink: '#FF0000', shadow: '3px 3px 0 #000', upper: true },
-  { font: "'Lobster', cursive", bg: 'repeating-linear-gradient(45deg, #FFB6C1 0 22px, #FFFFFF 22px 44px)', ink: '#8B008B', shadow: '2px 2px 0 #FFFF00' },
-  { font: "'Creepster', cursive", bg: '#000000', ink: '#39FF14', shadow: '0 0 12px #39FF14', scale: 1.05 },
-  { font: "'Pacifico', cursive", bg: 'linear-gradient(#00FFFF, #FF00FF)', ink: '#FFFFFF', shadow: '2px 2px 0 #0000FF, 4px 4px 0 #FF0000', scale: 0.85 },
-  { font: "'Press Start 2P', monospace", bg: '#0000AA', ink: '#FFFF55', shadow: '3px 3px 0 #FF55FF', scale: 0.6 },
-  { font: "'Bangers', cursive", bg: 'radial-gradient(circle, #FFFF00, #FF4500)', ink: '#000000', shadow: '3px 3px 0 #FFFFFF', upper: true, scale: 1.05 },
-  { font: "'Brush Script MT', 'Dancing Script', cursive", bg: '#FFD1DC', ink: '#FF0000', shadow: '1px 1px 0 #00FF00', weight: 700, scale: 1.1 },
-  { font: "'Courier New', Courier, monospace", bg: '#C0C0C0', ink: '#000080', shadow: 'none', weight: 700, scale: 0.8 },
-  { font: "'Rye', serif", bg: 'repeating-linear-gradient(90deg, #8B4513 0 30px, #A0522D 30px 60px)', ink: '#FFD700', shadow: '2px 2px 0 #000', scale: 0.85 },
-  { font: "'Shrikhand', cursive", bg: '#7FFF00', ink: '#FF1493', shadow: '3px 3px 0 #0000FF' },
+  { gf: 'Comic Neue', font: "'Comic Sans MS', 'Comic Neue', cursive", bg: '#FF00FF', ink: '#FFFF00', shadow: '3px 3px 0 #00C000', weight: 700 },
+  { gf: 'Uncial Antiqua', font: "Papyrus, 'Uncial Antiqua', fantasy", bg: 'linear-gradient(135deg, #FF8C00, #FF0080)', ink: '#00FFFF', shadow: '2px 2px 0 #000080', scale: 0.85 },
+  { gf: 'Anton', font: "Impact, 'Anton', sans-serif", bg: '#00FF00', ink: '#FF0000', shadow: '3px 3px 0 #000', upper: true },
+  { gf: 'Lobster', font: "'Lobster', cursive", bg: 'repeating-linear-gradient(45deg, #FFB6C1 0 22px, #FFFFFF 22px 44px)', ink: '#8B008B', shadow: '2px 2px 0 #FFFF00' },
+  { gf: 'Creepster', font: "'Creepster', cursive", bg: '#000000', ink: '#39FF14', shadow: '0 0 12px #39FF14', scale: 1.05 },
+  { gf: 'Pacifico', font: "'Pacifico', cursive", bg: 'linear-gradient(#00FFFF, #FF00FF)', ink: '#FFFFFF', shadow: '2px 2px 0 #0000FF, 4px 4px 0 #FF0000', scale: 0.85 },
+  { gf: 'Press Start 2P', font: "'Press Start 2P', monospace", bg: '#0000AA', ink: '#FFFF55', shadow: '3px 3px 0 #FF55FF', scale: 0.6 },
+  { gf: 'Bangers', font: "'Bangers', cursive", bg: 'radial-gradient(circle, #FFFF00, #FF4500)', ink: '#000000', shadow: '3px 3px 0 #FFFFFF', upper: true, scale: 1.05 },
+  { gf: 'Dancing Script', font: "'Brush Script MT', 'Dancing Script', cursive", bg: '#FFD1DC', ink: '#FF0000', shadow: '1px 1px 0 #00FF00', weight: 700, scale: 1.1 },
+  // Web-safe fonts at their most unsafe: default link blue, spellcheck squiggles, ridge border, tiled background.
+  { font: "'Times New Roman', Times, serif", bg: 'repeating-conic-gradient(#C0C0C0 0 25%, #E0E0E0 0 50%) 0 0 / 16px 16px', ink: '#0000EE', shadow: '1px 1px 0 #FFFF00', weight: 700, italic: true,
+    css: 'text-decoration: underline wavy #FF0000; text-decoration-thickness: 2px; text-underline-offset: 6px; text-align: center;',
+    inner: 'align-items: center; border: 12px ridge #FF00FF; background: radial-gradient(circle, transparent 60%, rgba(255,255,0,.6));' },
+  { gf: 'Rye', font: "'Rye', serif", bg: 'repeating-linear-gradient(90deg, #8B4513 0 30px, #A0522D 30px 60px)', ink: '#FFD700', shadow: '2px 2px 0 #000', scale: 0.85 },
+  { gf: 'Shrikhand', font: "'Shrikhand', cursive", bg: '#7FFF00', ink: '#FF1493', shadow: '3px 3px 0 #0000FF' },
+  // Meme
+  { gf: 'Anton', font: "Impact, 'Anton', sans-serif", bg: 'linear-gradient(#6B8CAE, #D9C7A0 70%, #7A6A4F)', ink: '#FFFFFF', upper: true, scale: 1.1,
+    shadow: '2px 2px 0 #000, -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000, 0 3px 0 #000', css: 'text-align: center;', inner: 'align-items: center;' },
+  { gf: 'Monoton', font: "'Monoton', cursive", bg: '#000000', ink: '#FFFFFF', scale: 0.8, shadow: 'none',
+    css: GRADIENT_TEXT('linear-gradient(90deg, #FF0000, #FF8C00, #FFFF00, #00FF00, #00FFFF, #FF00FF)') + 'text-align: center;' },
+  { gf: 'Bungee Shade', font: "'Bungee Shade', cursive", bg: '#FFEB3B', ink: '#E91E63', scale: 0.72 },
+  { gf: 'Rubik Glitch', font: "'Rubik Glitch', sans-serif", bg: '#111111', ink: '#FF00FF', shadow: '-3px 0 #00FFFF, 3px 0 #FF0000' },
+  { gf: 'Nosifer', font: "'Nosifer', cursive", bg: '#FFFFFF', ink: '#CC0000', shadow: '0 4px 2px #660000', scale: 0.6 },
+  { gf: 'Fascinate', font: "'Fascinate', cursive", bg: 'radial-gradient(circle at 30% 30%, #9B30FF, #2E0854)', ink: '#FFD700', shadow: '0 0 6px #FF69B4, 3px 3px 0 #000' },
+  { gf: 'UnifrakturMaguntia', font: "'UnifrakturMaguntia', cursive", bg: '#FF69B4', ink: '#000000', shadow: '2px 2px 0 #FFFFFF', scale: 1.05, css: 'text-align: center;', inner: 'align-items: center;' },
+  // On lined paper, slightly wonky
+  { gf: 'Rock Salt', font: "'Rock Salt', cursive", bg: 'repeating-linear-gradient(#FFFFFF 0 28px, #99CCFF 28px 30px)', ink: '#1A1AFF', shadow: 'none', scale: 0.7, css: 'transform: rotate(-4deg);', inner: 'border-left: 6px double #FF6666;' },
+  { gf: 'VT323', font: "'VT323', monospace", bg: '#000000', ink: '#33FF33', shadow: '0 0 8px #33FF33', scale: 1.15,
+    inner: 'background: repeating-linear-gradient(transparent 0 3px, rgba(0,0,0,.35) 3px 4px);' },
+  // Hazard tape
+  { gf: 'Orbitron', font: "'Orbitron', sans-serif", bg: 'repeating-linear-gradient(45deg, #FFD700 0 30px, #000000 30px 60px)', ink: '#FFFF00', shadow: '2px 2px 0 #000', weight: 900, scale: 0.8, upper: true,
+    css: 'background: #FF0000; padding: 0.6em 0.7em; border: 6px dashed #FFFF00; box-shadow: 0 0 0 6px #FF0000, 8px 8px 0 6px #000; transform: rotate(-3deg); letter-spacing: 0.04em;' },
+  { gf: 'Luckiest Guy', font: "'Luckiest Guy', cursive", bg: 'radial-gradient(#FFFF00 22%, transparent 23%) 0 0 / 34px 34px, #FF00FF', ink: '#0000FF', shadow: '3px 3px 0 #FFFFFF, 5px 5px 0 #000' },
+  { gf: 'Frijole', font: "'Frijole', cursive", bg: '#00CED1', ink: '#FF4500', shadow: '2px 2px 0 #FFFF00', scale: 0.7 },
+  { gf: 'Abril Fatface', font: "'Abril Fatface', serif", bg: 'linear-gradient(135deg, #BF953F, #FCF6BA 30%, #B38728 55%, #FBF5B7 75%, #AA771C)', ink: '#800020', shadow: '1px 1px 0 #FFF', css: 'transform: skewY(-6deg);' },
+  { gf: 'Black Ops One', font: "'Black Ops One', cursive", ink: '#FF8C00', shadow: '2px 2px 0 #000',
+    bg: 'radial-gradient(circle at 20% 30%, #4B5320 0 18%, transparent 19%), radial-gradient(circle at 70% 60%, #2F3A1F 0 22%, transparent 23%), radial-gradient(circle at 40% 85%, #8B7D56 0 15%, transparent 16%), radial-gradient(circle at 85% 15%, #8B7D56 0 14%, transparent 15%), #6B7B3A' },
+  { gf: 'Permanent Marker', font: "'Permanent Marker', cursive", bg: '#FFFFF0', ink: '#FF0000', shadow: 'none', css: 'text-decoration: underline; text-decoration-color: #0000FF; text-decoration-thickness: 4px;' },
+  { gf: 'Henny Penny', font: "'Henny Penny', cursive", bg: '#ADFF2F', ink: '#8A2BE2', shadow: '2px 2px 0 #FFFFFF', css: 'transform: rotate(4deg);' },
+  // Wanted poster
+  { gf: 'Ewert', font: "'Ewert', cursive", bg: 'radial-gradient(circle, #F3D9A4, #C9944A)', ink: '#5C2E00', shadow: 'none', upper: true, scale: 0.8,
+    css: 'text-align: center;', inner: 'align-items: center; border: 10px double #5C2E00;' },
+  // Graffiti on brick
+  { gf: 'Sedgwick Ave Display', font: "'Sedgwick Ave Display', cursive", ink: '#00FF7F', shadow: '3px 3px 0 #000, 0 0 10px #FF00FF', scale: 1.1,
+    bg: 'linear-gradient(#5A1E12 2px, transparent 2px) 0 0 / 60px 24px, linear-gradient(90deg, #5A1E12 2px, transparent 2px) 0 0 / 60px 48px, linear-gradient(90deg, #5A1E12 2px, transparent 2px) 30px 24px / 60px 48px, #A0412D' },
+  { gf: 'Train One', font: "'Train One', cursive", bg: '#FF6F61', ink: '#FFFFFF', shadow: '4px 4px 0 #2E2EFF', scale: 0.85 },
+  // Windows 95 error dialog
+  { gf: 'Silkscreen', font: "'Silkscreen', monospace", bg: '#008080', ink: '#000000', shadow: 'none', scale: 0.62,
+    css: 'background: #C0C0C0; color: #000; padding: 1.4em 1em 1em; border: 3px outset #FFFFFF; box-shadow: 4px 4px 0 #000; background-image: linear-gradient(#000080, #1084D0); background-size: 100% 0.9em; background-repeat: no-repeat; background-color: #C0C0C0;' },
+  { gf: 'Nabla', font: "'Nabla', fantasy", bg: 'repeating-radial-gradient(circle, #1A0033 0 20px, #33006B 20px 40px)', ink: '#FFFFFF', shadow: 'none', scale: 0.85 },
+  { gf: 'Bungee Spice', font: "'Bungee Spice', cursive", bg: 'repeating-conic-gradient(#003300 0 10deg, #006600 0 20deg)', ink: '#FFFFFF', shadow: 'none', scale: 0.72 },
+  // Flames
+  { gf: 'Metal Mania', font: "'Metal Mania', cursive", bg: 'linear-gradient(0deg, #FF0000, #FF8C00 30%, #FFD700 45%, #000000 70%)', ink: '#E0E0E0', shadow: '0 0 8px #FFFFFF, 2px 2px 0 #000', scale: 1.05 },
+  { gf: 'Chicle', font: "'Chicle', cursive", bg: '#FFB6F7', ink: '#00E5FF', shadow: '2px 2px 0 #FF00AA, 4px 4px 0 #FF00AA', scale: 1.15 },
+  { gf: 'Faster One', font: "'Faster One', cursive", bg: 'repeating-linear-gradient(0deg, #FFD700 0 14px, #FFC400 14px 18px)', ink: '#FF0000', shadow: '-6px 0 0 rgba(255,0,0,.35), -12px 0 0 rgba(255,0,0,.2)', scale: 0.75, css: 'transform: skewX(-12deg);' },
+  { gf: 'Vast Shadow', font: "'Vast Shadow', cursive", bg: '#40E0D0', ink: '#FF1493', shadow: 'none', scale: 0.62 },
+  { gf: 'Barrio', font: "'Barrio', cursive", bg: '#FFA500', ink: '#4B0082', shadow: '2px 2px 0 #FFFF00', css: 'transform: rotate(-4deg);' },
+  { gf: 'Pirata One', font: "'Pirata One', cursive", bg: 'radial-gradient(circle, #F5DEB3, #B8860B)', ink: '#8B0000', shadow: '1px 1px 0 #FFD700', scale: 1.1 },
+  { gf: 'Rampart One', font: "'Rampart One', cursive", bg: 'conic-gradient(from 0deg, #FF0000, #FFFF00, #00FF00, #00FFFF, #0000FF, #FF00FF, #FF0000)', ink: '#FFFFFF', shadow: '3px 3px 0 #000', scale: 0.85 },
 ];
 
-const BAD_FONTS = 'https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&family=Uncial+Antiqua&family=Anton&family=Lobster&family=Creepster&family=Pacifico&family=Press+Start+2P&family=Bangers&family=Dancing+Script:wght@700&family=Rye&family=Shrikhand&display=swap';
+const BAD_FONTS = [...new Set(BAD_STYLES.map(s => s.gf).filter(Boolean))]
+  .map(f => 'https://fonts.googleapis.com/css2?family=' + f.replace(/ /g, '+') + (f === 'Comic Neue' ? ':wght@700' : '') + '&display=swap');
 
 // Quotes that are really code or prompts (markdown headings, lists) need a highlighted excerpt.
 function looksLikeCode(text) {
@@ -69,7 +121,7 @@ function generatePostersPage(links) {
       marked = link.quote.replace(excerpt, '\u0001' + excerpt + '\u0002');
     }
     return { quote: link.quote, marked, excerpt, title: link.title || link.url, url: link.url, author: link.author || '', note: link.commentary || '' };
-  }).filter(Boolean).map((p, i) => ({ ...p, style: i % STYLES.length }));
+  }).filter(Boolean).map((p, i) => ({ ...p, n: i, style: i % STYLES.length }));
 
   const data = JSON.stringify({ posters, styles: STYLES, badStyles: BAD_STYLES, badFonts: BAD_FONTS }).replace(/</g, '\\u003c');
 
@@ -284,6 +336,8 @@ function generatePostersPage(links) {
     body.bad .wall .poster:nth-child(3n+2) { transform: rotate(1.5deg); }
     body.bad .wall .poster:hover, body.bad .wall .poster:focus-visible { transform: rotate(0) scale(1.06); }
     body.bad .bar, body.bad .single .note { font-family: 'Comic Sans MS', 'Comic Neue', cursive; font-weight: 700; }
+    /* Bad-taste posters are too loud to read the title and controls off, so they sit on black chips. */
+    body.bad .bar > *, body.bad .single .note { background: #000000; color: #FFFF00; padding: 4px 8px; border: 2px solid #FF00FF; }
 
     @media (max-width: 640px) {
       .wall-head { flex-wrap: wrap; }
@@ -324,17 +378,27 @@ function generatePostersPage(links) {
     // Good taste or bad taste, remembered between visits.
     let bad = false;
     try { bad = localStorage.getItem('taste') === 'bad'; } catch (e) {}
-    const styleOf = p => bad ? badStyles[p.style % badStyles.length] : styles[p.style];
+    // Bad taste: each poster its own style; past the end of the list, one style's type with another's colours.
+    function badStyle(i) {
+      const n = badStyles.length;
+      if (i < n) return badStyles[i];
+      const c = badStyles[(i + 7 * Math.floor(i / n)) % n];
+      return { ...badStyles[i % n], bg: c.bg, ink: c.ink, shadow: c.shadow };
+    }
+    const styleOf = p => bad ? badStyle(p.n) : styles[p.style];
 
     function setTaste(isBad) {
       bad = isBad;
       try { localStorage.setItem('taste', bad ? 'bad' : 'good'); } catch (e) {}
-      if (bad && !document.getElementById('bad-fonts')) {
-        const link = document.createElement('link');
-        link.id = 'bad-fonts';
-        link.rel = 'stylesheet';
-        link.href = badFonts;
-        document.head.appendChild(link);
+      // One stylesheet per font, so a font that fails to load doesn't take the others with it.
+      if (bad && !document.querySelector('link[data-bad]')) {
+        badFonts.forEach(href => {
+          const link = document.createElement('link');
+          link.rel = 'stylesheet';
+          link.href = href;
+          link.dataset.bad = '';
+          document.head.appendChild(link);
+        });
       }
       document.body.classList.toggle('bad', bad);
       document.querySelectorAll('[data-taste]').forEach(b => b.setAttribute('aria-pressed', String((b.dataset.taste === 'bad') === bad)));
@@ -382,7 +446,7 @@ function generatePostersPage(links) {
         (s.upper ? ';--transform:uppercase' : '');
       const attrs = tag === 'a' ? ' href="#' + (i + 1) + '" aria-label="Poster ' + (i + 1) + ': ' + esc(p.title) + '"' : '';
       return '<' + tag + ' class="poster" style="' + vars + '"' + attrs + '>' +
-        '<div class="poster-inner"><div class="quote' + (full ? ' full' : '') + (text.length < 160 ? ' short' : '') + '">' + paras + '</div></div>' +
+        '<div class="poster-inner"' + (s.inner ? ' style="' + s.inner + '"' : '') + '><div class="quote' + (full ? ' full' : '') + (text.length < 160 ? ' short' : '') + '"' + (s.css ? ' style="' + s.css + '"' : '') + '>' + paras + '</div></div>' +
         '</' + tag + '>';
     }
 
